@@ -550,6 +550,95 @@ describe('publish mode', () => {
   });
 });
 
+// 2026-10-06: the CLI uploaded, then hung until the 15-minute watchdog killed
+// it. The recovery lookup kept deploys "newer than 10 minutes", so it could
+// never match the deploy the CLI itself had created ~15 minutes earlier.
+describe('publish recovery after the CLI hangs past the watchdog (O2 step 1)', () => {
+  const REAL_DATE = spawnSync('which', ['date'], { encoding: 'utf-8' }).stdout.trim();
+  const SKEW = 14 * 60;
+
+  /** netlify: `deploy` records when it started, prints nothing and hangs until
+   *  killed; listSiteDeploys then returns ONE deploy created at that start.
+   *  date: once the CLI has been killed, the clock reads 14 minutes later —
+   *  the awake time the real watchdog would have spent (the sleep stub
+   *  compresses it to seconds). */
+  function hangingCli(p: Project): { killed: string; created: string } {
+    const bin = join(p.dir, 'fake-bin');
+    const killed = join(bin, 'cli-killed');
+    const created = join(bin, 'deploy-created-at');
+    exe(join(bin, 'netlify'), `#!/bin/bash
+echo "netlify $*" >> "$TEST_CALLS"
+case "$1" in
+  --version) echo "netlify-cli/test" ;;
+  deploy)
+    "${REAL_DATE}" -u +%Y-%m-%dT%H:%M:%S.000Z > "${created}"
+    "${REAL_SLEEP}" 600 & child=$!
+    trap 'kill $child 2>/dev/null; touch "${killed}"; exit 143' TERM
+    wait $child ;;
+  api)
+    case "$2" in
+      getSiteDeploy) echo '{"state":"ready"}' ;;
+      listSiteDeploys) printf '[{"id":"6a6b6c6d6e6f707172737475","title":"%s","created_at":"%s","state":"ready"}]\\n' "\${LIST_TITLE:-Daily deploy $("${REAL_DATE}" +%Y-%m-%d)}" "$(cat "${created}")" ;;
+      *) echo '[]' ;;
+    esac ;;
+esac
+exit 0
+`);
+    exe(join(bin, 'date'), `#!/bin/bash
+[ -e "${killed}" ] || exec "${REAL_DATE}" "$@"
+now=$("${REAL_DATE}" +%s)
+if "${REAL_DATE}" --version >/dev/null 2>&1; then   # GNU
+  args=(); rel=""
+  while [ $# -gt 0 ]; do case "$1" in -d) rel="$2"; shift 2 ;; *) args+=("$1"); shift ;; esac; done
+  [ -n "$rel" ] && now=$("${REAL_DATE}" -d "$rel" +%s)
+  exec "${REAL_DATE}" -d "@$(( now + ${SKEW} ))" "\${args[@]}"
+fi
+exec "${REAL_DATE}" -r "$(( now + ${SKEW} ))" "$@"                # BSD
+`);
+    return { killed, created };
+  }
+
+  test('the deploy the CLI created 14 minutes ago is recovered: exit 0, cadence recorded, marker removed', () => {
+    const p = mkProject();
+    expect(runPipeline(p, 'freshness', { AA_DEFER_PUBLISH: '1' }).status).toBe(0);
+    const stub = hangingCli(p);
+    const r = runPipeline(p, 'publish');
+    // Preconditions: the CLI really hung and was killed, and the lookup ran.
+    expect(existsSync(stub.killed)).toBe(true);
+    expect(r.log).toContain('watchdog killed CLI');
+    expect(r.calls).toContain('netlify api listSiteDeploys');
+    expect(r.log).toContain('recovered DEPLOY_ID=6a6b6c6d6e6f707172737475');
+    expect(r.status).toBe(0);
+    expect(cadence(p)).toContain('deploy-success');
+    expect(existsSync(marker(p))).toBe(false);
+  }, 60_000);
+
+  test('a deploy with the same title created BEFORE this run started the CLI is not recovered', () => {
+    const p = mkProject();
+    expect(runPipeline(p, 'freshness', { AA_DEFER_PUBLISH: '1' }).status).toBe(0);
+    const stub = hangingCli(p);
+    // An earlier deploy of today: its created_at never changes, whatever the CLI does.
+    const netlify = join(p.dir, 'fake-bin/netlify');
+    writeFileSync(netlify, readFileSync(netlify, 'utf-8').replace('$(cat "' + stub.created + '")', '2020-01-01T00:00:00.000Z'));
+    const r = runPipeline(p, 'publish');
+    expect(existsSync(stub.killed)).toBe(true);
+    expect(r.calls).toContain('netlify api listSiteDeploys');
+    expect(r.status).not.toBe(0);
+    expect(cadence(p)).not.toContain('deploy-success');
+    expect(existsSync(marker(p))).toBe(true);
+  }, 60_000);
+
+  test('a deploy created in the window under another title is not recovered', () => {
+    const p = mkProject();
+    expect(runPipeline(p, 'freshness', { AA_DEFER_PUBLISH: '1' }).status).toBe(0);
+    const stub = hangingCli(p);
+    const r = runPipeline(p, 'publish', { LIST_TITLE: 'Manual deploy' });
+    expect(existsSync(stub.killed)).toBe(true);
+    expect(r.status).not.toBe(0);
+    expect(cadence(p)).not.toContain('deploy-success');
+  }, 60_000);
+});
+
 describe('publish marker location (round 7): AA_PUBLISH_MARKER', () => {
   // The container wrapper no longer bind-mounts the repo root, so a marker
   // left there would not survive until the separate publish run. The wrapper

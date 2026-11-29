@@ -876,8 +876,16 @@ run_deploy() {
         # "hang" kills on 09-03/04/05/13 all land on such wakes and left
         # Netlify deploys orphaned in state=uploading. A CLI hung while the
         # machine is awake still dies after DEPLOY_TIMEOUT seconds of awake time.
+        # Captured once, before the CLI starts: the recovery lookup below keeps
+        # only deploys with this title created since this moment. The window
+        # must start here and not "N minutes before the lookup": the lookup
+        # runs after the watchdog's DEPLOY_TIMEOUT, so any fixed window shorter
+        # than that can never contain the deploy this CLI created (2026-10-06).
+        local deploy_msg deploy_started
+        deploy_msg="Daily deploy $(date +%Y-%m-%d)"
+        deploy_started=$(date -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null) || deploy_started=""
         netlify deploy --prod --no-build --dir=dist \
-            --message "Daily deploy $(date +%Y-%m-%d)" --json \
+            --message "$deploy_msg" --json \
             >"$deploy_tmp" 2>>"$LOG_FILE" &
         local NETLIFY_PID=$!
         ( AWAKE_TICKS=0
@@ -926,30 +934,29 @@ run_deploy() {
             # concurrent-deploy cancellation), --json stdout is empty so
             # .deploy_id can't be parsed and the S142 retry-gate at line ~602
             # is unreachable. Recover the server-side deploy artifact by
-            # matching --message title within a 10-min window, then fall
+            # matching --message title among deploys created since this
+            # attempt started its CLI, then fall
             # through to the existing state-poll + retry gate, which already
             # handles "Deploy canceled" correctly once reachable.
             # Diagnostic: specs/2026-05-20-deploy-pipeline-diagnostic.md
             log "[deploy] CLI parse failed (cli_exit=$cli_exit); querying listSiteDeploys for server-side artifact"
-            local cutoff
-            # Portable 10-minute bound (security loop round 9): BSD `date -v`
-            # does not exist in the Linux container, and an empty cutoff made
-            # every deploy with today's title match. No cutoff → no recovery.
-            cutoff=$(date -u -d '-10 minutes' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null \
-                || date -u -v-10M +%Y-%m-%dT%H:%M:%SZ 2>/dev/null) || cutoff=""
-            if [[ ! "$cutoff" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
-                log_error "[deploy] could not parse deploy_id and cannot compute the 10-min recovery window on this system (cli_exit=$cli_exit); failing"
+            # No start time → no recovery (security loop round 9: an empty
+            # bound made every deploy with today's title match).
+            if [[ ! "$deploy_started" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
+                log_error "[deploy] could not parse deploy_id and the CLI start time was not recorded, so there is no recovery window (cli_exit=$cli_exit); failing"
                 return 1
             fi
+            # Whole seconds only: Netlify's created_at carries milliseconds
+            # ("…40.123Z"), which sorts BEFORE the same second written "…40Z".
             DEPLOY_ID=$(netlify api listSiteDeploys \
                 --data "{\"site_id\":\"$SITE_ID\",\"per_page\":10}" 2>/dev/null \
                 | tr -d '\000-\010\013\014\016-\037' \
-                | jq -r --arg msg "Daily deploy $(date +%Y-%m-%d)" \
-                    --arg cutoff "$cutoff" \
-                    '[.[] | select(.title == $msg and .created_at > $cutoff)] | sort_by(.created_at) | last | .id // empty' 2>/dev/null)
+                | jq -r --arg msg "$deploy_msg" \
+                    --arg since "${deploy_started:0:19}" \
+                    '[.[] | select(.title == $msg and ((.created_at // "")[0:19] >= $since))] | sort_by(.created_at) | last | .id // empty' 2>/dev/null)
 
             if [ -z "$DEPLOY_ID" ]; then
-                log_error "[deploy] could not parse deploy_id AND no server-side artifact within 10-min window matching message (cli_exit=$cli_exit); failing"
+                log_error "[deploy] could not parse deploy_id AND no server-side deploy titled \"$deploy_msg\" created since the CLI started at $deploy_started (cli_exit=$cli_exit); failing"
                 return 1
             fi
             # Matched by title only, which anyone holding the Netlify token can
