@@ -12,7 +12,7 @@
 # newer when this digest moves (Dependabot proposes it): aa-run.sh refuses runs
 # that load outside content once the base is older than 60 days, measured from
 # the label and image-info below, not from when this image was built.
-ARG BASE_IMAGE=mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+ARG BASE_IMAGE=mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
 
 # --- egress: the pipeline's only way out (compose service `egress`) --------
 # Squid (HTTP/HTTPS forward proxy) and socat (the TCP relay email ingest uses
