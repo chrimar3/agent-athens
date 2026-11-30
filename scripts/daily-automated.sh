@@ -876,6 +876,11 @@ run_deploy() {
         # "hang" kills on 09-03/04/05/13 all land on such wakes and left
         # Netlify deploys orphaned in state=uploading. A CLI hung while the
         # machine is awake still dies after DEPLOY_TIMEOUT seconds of awake time.
+        # The default (1320s) is bounded on both sides: above the CLI's own
+        # 1200s deploy timeout, so a CLI that is still uploading is not killed
+        # (2026-11-30: a cold 5,458-file upload, five at a time, was cut at
+        # 900s), and low enough that watchdog + state-poll end inside the
+        # publish job's 30-minute container limit (docker/aa-run.sh).
         # Captured once, before the CLI starts: the recovery lookup below keeps
         # only deploys with this title created since this moment. The window
         # must start here and not "N minutes before the lookup": the lookup
@@ -889,12 +894,12 @@ run_deploy() {
             >"$deploy_tmp" 2>>"$LOG_FILE" &
         local NETLIFY_PID=$!
         ( AWAKE_TICKS=0
-          while [ "$(( AWAKE_TICKS * 15 ))" -lt "${DEPLOY_TIMEOUT:-900}" ]; do
+          while [ "$(( AWAKE_TICKS * 15 ))" -lt "${DEPLOY_TIMEOUT:-1320}" ]; do
             kill -0 "$NETLIFY_PID" 2>/dev/null || exit 0
             sleep 15
             AWAKE_TICKS=$(( AWAKE_TICKS + 1 ))
           done
-          echo "[$(date '+%Y-%m-%d %H:%M:%S')] [deploy] watchdog killed CLI after ${DEPLOY_TIMEOUT:-900}s of awake time" >> "$LOG_FILE"
+          echo "[$(date '+%Y-%m-%d %H:%M:%S')] [deploy] watchdog killed CLI after ${DEPLOY_TIMEOUT:-1320}s of awake time" >> "$LOG_FILE"
           kill "$NETLIFY_PID" 2>/dev/null
           # TERM is advisory: a CLI that ignores it leaves the parent's `wait`
           # blocking forever, so the "timeout" never ends the run. Grace window

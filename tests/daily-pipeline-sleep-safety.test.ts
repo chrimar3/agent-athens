@@ -61,6 +61,32 @@ describe('deploy watchdog measures AWAKE time, not wall-clock', () => {
     expect(block.slice(term)).toMatch(/sleep 5\b/);
   });
 
+  test('the default limit outlasts the CLI and still fits inside the publish job (2026-11-30)', () => {
+    // 2026-11-30: a cold upload of 5,458 files (netlify-cli uploads five at a
+    // time) was killed at 900s and left the deploy in state=uploading. The
+    // CLI's own deploy timeout is 1,200s (DEFAULT_DEPLOY_TIMEOUT in
+    // netlify-cli/dist/utils/deploy/constants.js), so a watchdog below that
+    // kills a CLI that is still working. The upper bound is the container:
+    // watchdog + state-poll + slack must end before the publish job's limit,
+    // or the container is killed mid-run instead.
+    const block = between(SCRIPT, '# deploy-watchdog:begin', '# deploy-watchdog:end');
+    const defaults = [...block.matchAll(/\$\{DEPLOY_TIMEOUT:-(\d+)\}/g)].map((m) => Number(m[1]));
+    expect(defaults.length).toBeGreaterThanOrEqual(2); // the loop bound and the log line
+    expect(new Set(defaults).size).toBe(1);
+    const limit = defaults[0];
+    const CLI_OWN_TIMEOUT_S = 1200;
+    expect(limit).toBeGreaterThan(CLI_OWN_TIMEOUT_S);
+
+    const poll = SCRIPT.match(/local MAX_POLLS=(\d+) POLL_INTERVAL=(\d+)/);
+    expect(poll).not.toBeNull();
+    const pollSeconds = Number(poll![1]) * Number(poll![2]);
+    const aaRun = readFileSync(join(import.meta.dir, '..', 'docker', 'aa-run.sh'), 'utf-8');
+    const jobLimit = aaRun.match(/^\s*publish\)\s+TOKENS=.*LIMIT=(\d+)/m);
+    expect(jobLimit).not.toBeNull();
+    const SLACK_S = 120; // gates and git push before the CLI starts, API time per poll
+    expect(limit + pollSeconds + SLACK_S).toBeLessThanOrEqual(Number(jobLimit![1]) * 60);
+  });
+
   test('the S89 wall-clock pattern is still used where it belongs (the enrichment batch watchdog in auto-enrich.sh)', () => {
     // Guards against "fixing" the wrong watchdog: a genuinely hung Claude CLI
     // must still die across sleep.
