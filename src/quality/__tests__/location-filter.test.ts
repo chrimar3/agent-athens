@@ -495,3 +495,20 @@ describe('nationwide-source multi-venue guard (S224: the reworks-2026 leak)', ()
     expect(r.status).toBe('pass_through');
   });
 });
+
+describe('address-less whitelist entry for a name shared across cities (2026-11-30)', () => {
+  // ticketservices lists national tours. A tour stop at Corfu's "Cine Ορφέας"
+  // arrived as venue "Κινηματοθέατρο Ορφέας" and the whitelist entry of that
+  // name (no address, "Central Athens") verified it as Athens. Until an Athens
+  // venue of this name is confirmed with a street address, the name alone must
+  // not verify an event.
+  test('Κινηματοθέατρο Ορφέας is not verified by name alone', () => {
+    const r = checkLocation({
+      title: 'ΕΛΕΝΗ ΔΗΜΟΥ  Ένας δρόμος τραγούδια',
+      venue_name: 'Κινηματοθέατρο Ορφέας',
+      source: 'ticketservices',
+    });
+    expect(r.status).not.toBe('verified_athens');
+    expect(findVenueConfig('Κινηματοθέατρο Ορφέας')).toBeNull();
+  });
+});
