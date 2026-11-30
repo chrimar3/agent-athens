@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T18:38:44.544Z",
+  "generated_at": "2026-11-30T20:03:42.791Z",
   "total_events": 6510,
   "upcoming_events": 1078,
   "listed_events": 644,
@@ -35,7 +35,7 @@
       "new_unverified_venues": 20
     },
     "build": {
-      "duration_s": 28.3,
+      "duration_s": 27.5,
       "pages": 2339,
       "schema_valid": 888,
       "schema_total": 888
