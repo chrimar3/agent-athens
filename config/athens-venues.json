@@ -974,7 +974,8 @@
     {
       "canonical_name": "Ωδείο &#171;Φίλιππος Νάκας&#187;",
       "variations": [],
-      "neighborhood": "Unknown"
+      "neighborhood": "Exarchia",
+      "address": "Ippokratous 41, Exarchia, Athens"
     },
     {
       "canonical_name": "Σκηνή BRECHT - 2510",
@@ -1871,7 +1872,8 @@
       "variations": [
         "Χώρος Κ4 (οι Άνθρωποι που Ακολουθούν τη Γη)"
       ],
-      "neighborhood": "Koukaki"
+      "neighborhood": "Koukaki",
+      "address": "Veikou 28, Koukaki, Athens"
     },
     {
       "canonical_name": "Χώρα",
@@ -2416,7 +2418,8 @@
     {
       "canonical_name": "Big Table",
       "variations": [],
-      "neighborhood": "Central Athens"
+      "neighborhood": "Central Athens",
+      "address": "Agiou Orous 25, Athens 104 47"
     },
     {
       "canonical_name": "Αγγλικανική Εκκλησία Αγίου Παύλου",

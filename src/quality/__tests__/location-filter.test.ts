@@ -458,6 +458,12 @@ describe('findVenueConfig — S172 backfilled addresses (streetAddress cascade f
     'ΚΠΙΣΝ', // top failing venue pre-S172 (22 pages)
     'Εθνικό Θέατρο', // National Theatre — flagship venue must never regress
     'Θέατρο Ψυρρή',
+    // 2026-11-30: first scrape after a five-week outage brought events at
+    // these three address-less venues and the schema gate blocked the build.
+    // Names are the scraped venue_name values, verbatim.
+    'Ωδείο &#171;Φίλιππος Νάκας&#187;',
+    'Χώρος Κ4',
+    'Big Table',
   ];
 
   for (const name of representativeVenues) {
