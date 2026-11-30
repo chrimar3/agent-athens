@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdate": "2026-10-05T21:46:39.050Z"
+    "lastUpdate": "2026-11-30T18:38:41.353Z"
   },
   "layers": {
     "event_level": "measured",
@@ -13,83 +13,83 @@
     "byType": [
       {
         "type": "concert",
-        "total": 365,
-        "pass": 345,
-        "warn": 20,
+        "total": 397,
+        "pass": 396,
+        "warn": 1,
         "fail": 0,
-        "info": 265,
-        "passRate": 95
-      },
-      {
-        "type": "dj_set",
-        "total": 242,
-        "pass": 242,
-        "warn": 0,
-        "fail": 0,
-        "info": 134,
+        "info": 321,
         "passRate": 100
       },
       {
+        "type": "dj_set",
+        "total": 176,
+        "pass": 175,
+        "warn": 1,
+        "fail": 0,
+        "info": 103,
+        "passRate": 99
+      },
+      {
         "type": "exhibition",
-        "total": 162,
-        "pass": 162,
+        "total": 8,
+        "pass": 8,
         "warn": 0,
         "fail": 0,
-        "info": 9,
+        "info": 6,
         "passRate": 100
       },
       {
         "type": "cinema",
-        "total": 17,
-        "pass": 17,
+        "total": 8,
+        "pass": 8,
         "warn": 0,
         "fail": 0,
-        "info": 4,
+        "info": 6,
         "passRate": 100
       },
       {
         "type": "theater",
-        "total": 326,
-        "pass": 313,
-        "warn": 13,
+        "total": 385,
+        "pass": 378,
+        "warn": 7,
         "fail": 0,
-        "info": 244,
-        "passRate": 96
+        "info": 272,
+        "passRate": 98
       },
       {
         "type": "festival",
-        "total": 19,
-        "pass": 18,
-        "warn": 1,
+        "total": 17,
+        "pass": 17,
+        "warn": 0,
         "fail": 0,
-        "info": 19,
-        "passRate": 95
+        "info": 5,
+        "passRate": 100
       },
       {
         "type": "performance",
-        "total": 18,
-        "pass": 18,
+        "total": 10,
+        "pass": 10,
         "warn": 0,
         "fail": 0,
-        "info": 4,
+        "info": 10,
         "passRate": 100
       },
       {
         "type": "show",
-        "total": 31,
-        "pass": 31,
+        "total": 7,
+        "pass": 7,
         "warn": 0,
         "fail": 0,
-        "info": 0,
+        "info": 7,
         "passRate": 100
       },
       {
         "type": "workshop",
-        "total": 42,
-        "pass": 42,
+        "total": 31,
+        "pass": 31,
         "warn": 0,
         "fail": 0,
-        "info": 19,
+        "info": 26,
         "passRate": 100
       },
       {
@@ -102,40 +102,49 @@
         "passRate": 100
       },
       {
-        "type": "other",
-        "total": 69,
-        "pass": 69,
+        "type": "dance",
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 40,
+        "info": 1,
+        "passRate": 100
+      },
+      {
+        "type": "other",
+        "total": 40,
+        "pass": 40,
+        "warn": 0,
+        "fail": 0,
+        "info": 33,
         "passRate": 100
       }
     ],
     "totals": {
-      "total": 1293,
-      "pass": 1259,
-      "warn": 34,
+      "total": 1082,
+      "pass": 1073,
+      "warn": 9,
       "fail": 0,
-      "info": 740,
-      "passRate": 97
+      "info": 792,
+      "passRate": 99
     },
     "orphanSlugs": [
       "homepage"
     ]
   },
   "hubs": {
-    "total": 26,
-    "pass": 6,
-    "warn": 20,
+    "total": 25,
+    "pass": 10,
+    "warn": 15,
     "fail": 0,
     "info": 0
   },
   "venues": {
-    "total": 32,
-    "pass": 32,
-    "warn": 0,
+    "total": 49,
+    "pass": 48,
+    "warn": 1,
     "fail": 0,
-    "info": 30
+    "info": 46
   },
   "datafeed": {
     "total": 1,
@@ -165,27 +174,37 @@
   },
   "place": {
     "venue_template": {
-      "total": 32,
-      "pass": 32,
-      "warn": 0,
+      "total": 49,
+      "pass": 48,
+      "warn": 1,
       "fail": 0,
-      "info": 30
+      "info": 46
     },
     "event_template": {
-      "total": 1293,
-      "pass": 1259,
-      "warn": 34,
+      "total": 1082,
+      "pass": 1073,
+      "warn": 9,
       "fail": 0,
-      "info": 740
+      "info": 792
     },
     "byVenue": [
       {
-        "venue": "2ten",
-        "total": 9,
-        "pass": 9,
+        "venue": "104",
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "2ten",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -201,46 +220,16 @@
       },
       {
         "venue": "an club",
-        "total": 5,
-        "pass": 5,
+        "total": 7,
+        "pass": 7,
         "warn": 0,
         "fail": 0,
-        "info": 5,
+        "info": 7,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "arch club",
-        "total": 8,
-        "pass": 8,
-        "warn": 0,
-        "fail": 0,
-        "info": 5,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "arroyo theater",
-        "total": 11,
-        "pass": 11,
-        "warn": 0,
-        "fail": 0,
-        "info": 11,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "astron",
-        "total": 19,
-        "pass": 19,
-        "warn": 0,
-        "fail": 0,
-        "info": 8,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "auditorium",
         "total": 3,
         "pass": 3,
         "warn": 0,
@@ -250,29 +239,29 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "aux club",
-        "total": 13,
-        "pass": 13,
+        "venue": "arroyo theater",
+        "total": 14,
+        "pass": 14,
         "warn": 0,
         "fail": 0,
-        "info": 10,
+        "info": 14,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "b side athens",
-        "total": 6,
-        "pass": 6,
+        "venue": "astron",
+        "total": 16,
+        "pass": 16,
         "warn": 0,
         "fail": 0,
-        "info": 0,
+        "info": 9,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "bios ρομαντσο",
-        "total": 8,
-        "pass": 8,
+        "venue": "auditorium",
+        "total": 5,
+        "pass": 5,
         "warn": 0,
         "fail": 0,
         "info": 4,
@@ -280,9 +269,49 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "bolivar",
-        "total": 10,
-        "pass": 10,
+        "venue": "aux club",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "b side athens",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "big table",
+        "total": 1,
+        "pass": 0,
+        "warn": 1,
+        "fail": 0,
+        "info": 1,
+        "passRate": 0,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "bios ρομαντσο",
+        "total": 7,
+        "pass": 7,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "bless me father",
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
         "info": 0,
@@ -291,21 +320,21 @@
       },
       {
         "venue": "burger disco club",
-        "total": 6,
-        "pass": 6,
+        "total": 15,
+        "pass": 15,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 11,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "cantina social",
-        "total": 16,
-        "pass": 16,
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 1,
+        "info": 0,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -315,14 +344,24 @@
         "pass": 2,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "christmas theater",
-        "total": 9,
-        "pass": 9,
+        "total": 6,
+        "pass": 6,
+        "warn": 0,
+        "fail": 0,
+        "info": 6,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "concert #1 baumstrasse",
+        "total": 13,
+        "pass": 13,
         "warn": 0,
         "fail": 0,
         "info": 8,
@@ -330,17 +369,17 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "concert #1 baumstrasse",
-        "total": 8,
-        "pass": 8,
+        "venue": "coronet theater",
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
-        "info": 7,
+        "info": 4,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "coronet theater",
+        "venue": "couleur locale",
         "total": 2,
         "pass": 2,
         "warn": 0,
@@ -350,7 +389,7 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "couleur locale",
+        "venue": "cozmo athens",
         "total": 2,
         "pass": 2,
         "warn": 0,
@@ -371,31 +410,41 @@
       },
       {
         "venue": "death disco",
-        "total": 7,
-        "pass": 7,
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
-        "info": 3,
+        "info": 4,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "don't be a dick",
-        "total": 11,
-        "pass": 11,
+        "venue": "dybbuk",
+        "total": 2,
+        "pass": 2,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "el chapo",
-        "total": 2,
-        "pass": 2,
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
         "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "electra palace",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -410,29 +459,19 @@
         "sameAsState": "missing"
       },
       {
+        "venue": "embassy theater",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
         "venue": "floyd",
-        "total": 9,
-        "pass": 9,
-        "warn": 0,
-        "fail": 0,
-        "info": 7,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "foyer art stage",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "fuzz club",
-        "total": 4,
-        "pass": 4,
+        "total": 7,
+        "pass": 7,
         "warn": 0,
         "fail": 0,
         "info": 4,
@@ -440,77 +479,7 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "gagarin 205",
-        "total": 3,
-        "pass": 3,
-        "warn": 0,
-        "fail": 0,
-        "info": 3,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "gazarte",
-        "total": 7,
-        "pass": 7,
-        "warn": 0,
-        "fail": 0,
-        "info": 5,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "gustav athens",
-        "total": 9,
-        "pass": 9,
-        "warn": 0,
-        "fail": 0,
-        "info": 7,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "half note jazz club",
-        "total": 20,
-        "pass": 20,
-        "warn": 0,
-        "fail": 0,
-        "info": 20,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "holywood stage",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "island athens riviera",
-        "total": 16,
-        "pass": 16,
-        "warn": 0,
-        "fail": 0,
-        "info": 0,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "it athens",
-        "total": 25,
-        "pass": 25,
-        "warn": 0,
-        "fail": 0,
-        "info": 16,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "oddity",
+        "venue": "fuzz club",
         "total": 6,
         "pass": 6,
         "warn": 0,
@@ -520,29 +489,9 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "olvio",
-        "total": 5,
-        "pass": 5,
-        "warn": 0,
-        "fail": 0,
-        "info": 5,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "onassis stegi",
-        "total": 17,
-        "pass": 17,
-        "warn": 0,
-        "fail": 0,
-        "info": 15,
-        "passRate": 100,
-        "sameAsState": "present"
-      },
-      {
-        "venue": "parnassos literary society",
-        "total": 2,
-        "pass": 2,
+        "venue": "gagarin 205",
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
         "info": 2,
@@ -550,7 +499,57 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "patision65",
+        "venue": "gazarte",
+        "total": 16,
+        "pass": 16,
+        "warn": 0,
+        "fail": 0,
+        "info": 14,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "gazi view",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "gustav athens",
+        "total": 10,
+        "pass": 10,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "h.ug art space",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "half note jazz club",
+        "total": 42,
+        "pass": 42,
+        "warn": 0,
+        "fail": 0,
+        "info": 30,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "holywood stage",
         "total": 6,
         "pass": 6,
         "warn": 0,
@@ -560,7 +559,27 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "piree",
+        "venue": "it athens",
+        "total": 15,
+        "pass": 15,
+        "warn": 0,
+        "fail": 0,
+        "info": 5,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "kukaracha theaterspace",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "metron stage",
         "total": 3,
         "pass": 3,
         "warn": 0,
@@ -570,9 +589,139 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "skull bar",
+        "venue": "mona athens",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "n.a.o.s.",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "oddity",
+        "total": 12,
+        "pass": 12,
+        "warn": 0,
+        "fail": 0,
+        "info": 5,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "olvio",
         "total": 7,
         "pass": 7,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "onassis stegi",
+        "total": 23,
+        "pass": 23,
+        "warn": 0,
+        "fail": 0,
+        "info": 17,
+        "passRate": 100,
+        "sameAsState": "present"
+      },
+      {
+        "venue": "paraga",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "parnassos literary society",
+        "total": 7,
+        "pass": 7,
+        "warn": 0,
+        "fail": 0,
+        "info": 7,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "patision65",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "piraeus club academy",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "piree",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "rabbithole",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "red jasper cabaret theatre",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "rohas athens live stage",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "skull bar",
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
         "info": 0,
@@ -581,11 +730,11 @@
       },
       {
         "venue": "smut athens",
-        "total": 25,
-        "pass": 25,
+        "total": 18,
+        "pass": 18,
         "warn": 0,
         "fail": 0,
-        "info": 16,
+        "info": 11,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -595,172 +744,12 @@
         "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 1,
+        "info": 0,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "stoa athens",
-        "total": 1,
-        "pass": 1,
-        "warn": 0,
-        "fail": 0,
-        "info": 1,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "studio μαυρομιχαλη",
-        "total": 1,
-        "pass": 1,
-        "warn": 0,
-        "fail": 0,
-        "info": 1,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "temple",
-        "total": 31,
-        "pass": 31,
-        "warn": 0,
-        "fail": 0,
-        "info": 24,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "theatre of the no",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "universe",
-        "total": 16,
-        "pass": 16,
-        "warn": 0,
-        "fail": 0,
-        "info": 10,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "ακροπολ",
-        "total": 3,
-        "pass": 3,
-        "warn": 0,
-        "fail": 0,
-        "info": 1,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "αλικη",
-        "total": 8,
-        "pass": 8,
-        "warn": 0,
-        "fail": 0,
-        "info": 3,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "αλκμηνη",
-        "total": 6,
-        "pass": 6,
-        "warn": 0,
-        "fail": 0,
-        "info": 6,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "αλσος",
-        "total": 12,
-        "pass": 12,
-        "warn": 0,
-        "fail": 0,
-        "info": 9,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "ανεσις",
-        "total": 6,
-        "pass": 6,
-        "warn": 0,
-        "fail": 0,
-        "info": 6,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "ανοιχτο θεατρο κολωνου",
-        "total": 16,
-        "pass": 10,
-        "warn": 6,
-        "fail": 0,
-        "info": 6,
-        "passRate": 63,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "απο κοινου",
-        "total": 52,
-        "pass": 52,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "αρχιτεκτονικη",
-        "total": 7,
-        "pass": 7,
-        "warn": 0,
-        "fail": 0,
-        "info": 7,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "αυλαια πολυχωρος",
-        "total": 1,
-        "pass": 1,
-        "warn": 0,
-        "fail": 0,
-        "info": 1,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "βαφειο - λακης καραλης",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "βεακειο δημοτικο θεατρο",
-        "total": 24,
-        "pass": 14,
-        "warn": 10,
-        "fail": 0,
-        "info": 10,
-        "passRate": 58,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "γυαλινο μουσικο θεατρο",
+        "venue": "stage 7",
         "total": 5,
         "pass": 5,
         "warn": 0,
@@ -770,29 +759,29 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "δημοτικο θεατρο λυκαβηττου",
-        "total": 69,
-        "pass": 69,
+        "venue": "stoa athens",
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 32,
+        "info": 0,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "δημοτικο θεατρο πειραια",
-        "total": 12,
-        "pass": 12,
+        "venue": "studio κυψελης",
+        "total": 5,
+        "pass": 5,
         "warn": 0,
         "fail": 0,
-        "info": 4,
+        "info": 5,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "δημοτικο κηποθεατρο παπαγου",
-        "total": 12,
-        "pass": 12,
+        "venue": "studio μαυρομιχαλη",
+        "total": 6,
+        "pass": 6,
         "warn": 0,
         "fail": 0,
         "info": 6,
@@ -800,7 +789,37 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "διανα",
+        "venue": "temple",
+        "total": 33,
+        "pass": 33,
+        "warn": 0,
+        "fail": 0,
+        "info": 23,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "theatre of the no",
+        "total": 11,
+        "pass": 11,
+        "warn": 0,
+        "fail": 0,
+        "info": 11,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "universe",
+        "total": 8,
+        "pass": 8,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αγγελων βημα",
         "total": 3,
         "pass": 3,
         "warn": 0,
@@ -810,37 +829,7 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "διπυλον",
-        "total": 7,
-        "pass": 7,
-        "warn": 0,
-        "fail": 0,
-        "info": 5,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "εθνικη λυρικη σκηνη",
-        "total": 6,
-        "pass": 6,
-        "warn": 0,
-        "fail": 0,
-        "info": 0,
-        "passRate": 100,
-        "sameAsState": "present"
-      },
-      {
-        "venue": "εθνικο θεατρο",
-        "total": 4,
-        "pass": 4,
-        "warn": 0,
-        "fail": 0,
-        "info": 4,
-        "passRate": 100,
-        "sameAsState": "present"
-      },
-      {
-        "venue": "εν αθηναις",
+        "venue": "αγγλικανικη εκκλησια αγιου παυλου",
         "total": 1,
         "pass": 1,
         "warn": 0,
@@ -850,57 +839,17 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "επι κολωνω",
-        "total": 3,
-        "pass": 3,
-        "warn": 0,
-        "fail": 0,
-        "info": 3,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "θεατρο nous",
-        "total": 3,
-        "pass": 3,
-        "warn": 0,
-        "fail": 0,
-        "info": 3,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "θεατρο «δορα στρατου»",
-        "total": 20,
-        "pass": 10,
-        "warn": 10,
-        "fail": 0,
-        "info": 10,
-        "passRate": 50,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "θεατρο αβατον",
-        "total": 4,
-        "pass": 4,
-        "warn": 0,
-        "fail": 0,
-        "info": 3,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "θεατρο βεακη",
-        "total": 2,
+        "venue": "αιθουσα 3α",
+        "total": 1,
         "pass": 0,
-        "warn": 2,
+        "warn": 1,
         "fail": 0,
-        "info": 2,
+        "info": 1,
         "passRate": 0,
         "sameAsState": "missing"
       },
       {
-        "venue": "θεατρο βεμπο",
+        "venue": "αιθουσα διδασκαλιας μεγαρου μουσικης",
         "total": 2,
         "pass": 2,
         "warn": 0,
@@ -910,9 +859,119 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "θεατρο βραχων «μελινα μερκουρη»",
-        "total": 17,
-        "pass": 17,
+        "venue": "αιθουσα συναυλιων φιλιππος νακας",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ακροπολ",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 5,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αλεξανδρεια - πολυχωρος τεχνης",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αλικη",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αλκμηνη",
+        "total": 12,
+        "pass": 12,
+        "warn": 0,
+        "fail": 0,
+        "info": 10,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αλμα",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αλσος",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αλφα ληναιος-φωτιου",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ανεσις",
+        "total": 9,
+        "pass": 9,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "απο κοινου",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "απο μηχανης θεατρο",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αργω",
+        "total": 8,
+        "pass": 8,
         "warn": 0,
         "fail": 0,
         "info": 8,
@@ -920,7 +979,287 @@
         "sameAsState": "missing"
       },
       {
+        "venue": "αρχιτεκτονικη",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "αυλαια πολυχωρος",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "βαφειο - λακης καραλης",
+        "total": 6,
+        "pass": 6,
+        "warn": 0,
+        "fail": 0,
+        "info": 6,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "βεακειο δημοτικο θεατρο",
+        "total": 5,
+        "pass": 2,
+        "warn": 3,
+        "fail": 0,
+        "info": 3,
+        "passRate": 40,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "βρετανια",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "γυαλινο μουσικο θεατρο",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "δημοτικο θεατρο λυκαβηττου",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "δημοτικο θεατρο πειραια",
+        "total": 10,
+        "pass": 10,
+        "warn": 0,
+        "fail": 0,
+        "info": 10,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "δημοτικο κηποθεατρο παπαγου",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "διανα",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "διπυλον",
+        "total": 7,
+        "pass": 7,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "εθνικη λυρικη σκηνη",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "present"
+      },
+      {
+        "venue": "εθνικο θεατρο",
+        "total": 8,
+        "pass": 8,
+        "warn": 0,
+        "fail": 0,
+        "info": 8,
+        "passRate": 100,
+        "sameAsState": "present"
+      },
+      {
+        "venue": "εν αθηναις",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "επι κολωνω",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο lib'ro",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο nous",
+        "total": 6,
+        "pass": 6,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο radar",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο αβατον",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο αλκυονις",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο βεακη",
+        "total": 2,
+        "pass": 1,
+        "warn": 1,
+        "fail": 0,
+        "info": 1,
+        "passRate": 50,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο βεμπο",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο βραχων «μελινα μερκουρη»",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο δρομος",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
         "venue": "θεατρο ζινα",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο καλλιρροης",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο κατια δανδουλακη",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο κατω απο τη γεφυρα",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο κνωσος",
         "total": 2,
         "pass": 2,
         "warn": 0,
@@ -935,27 +1274,37 @@
         "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 1,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο μεταξουργειο",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρο μετς",
-        "total": 21,
-        "pass": 21,
+        "total": 25,
+        "pass": 25,
         "warn": 0,
         "fail": 0,
-        "info": 21,
+        "info": 23,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρο μικρο χορν",
-        "total": 6,
-        "pass": 6,
+        "total": 10,
+        "pass": 10,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 4,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -971,28 +1320,28 @@
       },
       {
         "venue": "θεατρο πειραιως 131",
-        "total": 2,
-        "pass": 2,
+        "total": 3,
+        "pass": 3,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρο τεχνης",
-        "total": 2,
-        "pass": 2,
+        "total": 5,
+        "pass": 5,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 5,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρο τζενη καρεζη",
-        "total": 6,
-        "pass": 6,
+        "total": 7,
+        "pass": 7,
         "warn": 0,
         "fail": 0,
         "info": 4,
@@ -1000,7 +1349,7 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "θεατρο φουρνος",
+        "venue": "θεατρο της ημερας",
         "total": 2,
         "pass": 2,
         "warn": 0,
@@ -1010,27 +1359,57 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "θεατρο χορν",
-        "total": 6,
-        "pass": 6,
+        "venue": "θεατρο του νεου κοσμου",
+        "total": 5,
+        "pass": 5,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 5,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο φουρνος",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θεατρο χορν",
+        "total": 7,
+        "pass": 7,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρο ψυρρη",
-        "total": 6,
-        "pass": 6,
+        "total": 8,
+        "pass": 8,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 2,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρον ελληνικος κοσμος",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "θησειον",
         "total": 1,
         "pass": 1,
         "warn": 0,
@@ -1040,17 +1419,7 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "θησειον",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "ιδρυμα μιχαλης κακογιαννης",
+        "venue": "θυμελη ελλης βοζικιαδου",
         "total": 3,
         "pass": 3,
         "warn": 0,
@@ -1060,22 +1429,42 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "ιλιον plus",
-        "total": 8,
-        "pass": 8,
+        "venue": "ιδρυμα β. & μ. θεοχαρακη",
+        "total": 3,
+        "pass": 3,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ιδρυμα μιχαλης κακογιαννης",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ιλιον plus",
+        "total": 24,
+        "pass": 24,
+        "warn": 0,
+        "fail": 0,
+        "info": 23,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "ιλισια",
-        "total": 7,
-        "pass": 7,
+        "total": 8,
+        "pass": 8,
         "warn": 0,
         "fail": 0,
-        "info": 7,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1085,7 +1474,17 @@
         "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 1,
+        "info": 0,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "καμιρος",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1101,58 +1500,8 @@
       },
       {
         "venue": "κατρακειο θεατρο νικαιας",
-        "total": 20,
-        "pass": 20,
-        "warn": 0,
-        "fail": 0,
-        "info": 12,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "κεντρο ελεγχου τηλεορασεων",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "κιβωτος",
-        "total": 3,
-        "pass": 3,
-        "warn": 0,
-        "fail": 0,
-        "info": 3,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "κπισν",
-        "total": 263,
-        "pass": 263,
-        "warn": 0,
-        "fail": 0,
-        "info": 53,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "κυτταρο",
-        "total": 9,
-        "pass": 9,
-        "warn": 0,
-        "fail": 0,
-        "info": 5,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "λοσαντζελε",
-        "total": 5,
-        "pass": 5,
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
         "info": 0,
@@ -1160,29 +1509,59 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "μεγαλη μουσικη βιβλιοθηκη της ελλαδος",
-        "total": 2,
-        "pass": 2,
+        "venue": "κιβωτος",
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "κπισν",
+        "total": 74,
+        "pass": 74,
+        "warn": 0,
+        "fail": 0,
+        "info": 44,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "κυτταρο",
+        "total": 17,
+        "pass": 17,
+        "warn": 0,
+        "fail": 0,
+        "info": 13,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "μεγαλη μουσικη βιβλιοθηκη της ελλαδος",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "μεγαρο μουσικης αθηνων",
-        "total": 115,
-        "pass": 115,
+        "total": 165,
+        "pass": 165,
         "warn": 0,
         "fail": 0,
-        "info": 115,
+        "info": 136,
         "passRate": 100,
         "sameAsState": "present"
       },
       {
-        "venue": "μικρος κεραμεικος",
-        "total": 8,
-        "pass": 8,
+        "venue": "μικρο γκλορια",
+        "total": 6,
+        "pass": 6,
         "warn": 0,
         "fail": 0,
         "info": 6,
@@ -1190,37 +1569,17 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "νεος ακαδημος",
-        "total": 3,
-        "pass": 3,
+        "venue": "μικρος κεραμεικος",
+        "total": 7,
+        "pass": 7,
         "warn": 0,
         "fail": 0,
-        "info": 3,
+        "info": 7,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "οακα",
-        "total": 2,
-        "pass": 2,
-        "warn": 0,
-        "fail": 0,
-        "info": 2,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "οικος ερμηνειας ελευθερια",
-        "total": 32,
-        "pass": 32,
-        "warn": 0,
-        "fail": 0,
-        "info": 31,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "ολυμπια - δημοτικο μουσικο θεατρο &#171;μαρια καλλας&#187;",
+        "venue": "μορφες εκφρασης",
         "total": 1,
         "pass": 1,
         "warn": 0,
@@ -1230,17 +1589,97 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "παλιο αμαξοστασιο οσυ",
+        "venue": "μουσειο γουλανδρη",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "μουσουρη",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "μπαγκειον",
         "total": 2,
         "pass": 2,
         "warn": 0,
         "fail": 0,
-        "info": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "νεος ακαδημος",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "οικια ιλιτς",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ολυμπια - δημοτικο μουσικο θεατρο &#171;μαρια καλλας&#187;",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "παραμυθιας",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "παρνασσος",
+        "total": 3,
+        "pass": 3,
+        "warn": 0,
+        "fail": 0,
+        "info": 3,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "πειραιως 260",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "περοκε",
         "total": 1,
         "pass": 1,
         "warn": 0,
@@ -1251,48 +1690,48 @@
       },
       {
         "venue": "πλυφα",
-        "total": 6,
-        "pass": 6,
+        "total": 10,
+        "pass": 10,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 5,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "πολλαπλοι χωροι",
-        "total": 2,
-        "pass": 0,
-        "warn": 2,
+        "venue": "πολυχωρος διελευσις",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
         "fail": 0,
-        "info": 2,
-        "passRate": 0,
+        "info": 4,
+        "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "πορεια at victoria",
-        "total": 2,
-        "pass": 2,
+        "total": 3,
+        "pass": 3,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 3,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "πορτα",
-        "total": 2,
-        "pass": 2,
+        "total": 5,
+        "pass": 5,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 3,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "ραδιο",
-        "total": 3,
-        "pass": 3,
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
         "info": 3,
@@ -1310,49 +1749,79 @@
         "sameAsState": "missing"
       },
       {
-        "venue": "σκηνη brecht - 2510",
+        "venue": "ροες",
         "total": 1,
         "pass": 1,
         "warn": 0,
         "fail": 0,
         "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "σημειο",
+        "total": 4,
+        "pass": 4,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "σκηνη brecht - 2510",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 4,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "σκηνη μπεκετ",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "σπιτι art bar",
+        "total": 2,
+        "pass": 2,
+        "warn": 0,
+        "fail": 0,
+        "info": 2,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "σταθμος θεατρο",
-        "total": 7,
-        "pass": 7,
+        "total": 8,
+        "pass": 8,
         "warn": 0,
         "fail": 0,
-        "info": 7,
+        "info": 4,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "σταυρος του νοτου",
-        "total": 1,
-        "pass": 1,
+        "total": 16,
+        "pass": 16,
         "warn": 0,
         "fail": 0,
-        "info": 1,
+        "info": 14,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "στοα culture - αιθριο",
-        "total": 7,
-        "pass": 3,
-        "warn": 4,
-        "fail": 0,
-        "info": 4,
-        "passRate": 43,
-        "sameAsState": "missing"
-      },
-      {
         "venue": "συγχρονο θεατρο",
-        "total": 2,
-        "pass": 2,
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
         "info": 2,
@@ -1361,8 +1830,8 @@
       },
       {
         "venue": "τεχνοπολη",
-        "total": 15,
-        "pass": 15,
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
         "info": 1,
@@ -1371,11 +1840,21 @@
       },
       {
         "venue": "τεχνοχωρος εργοταξιον",
-        "total": 2,
-        "pass": 2,
+        "total": 4,
+        "pass": 4,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 3,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "το τρενο στο ρουφ",
+        "total": 5,
+        "pass": 5,
+        "warn": 0,
+        "fail": 0,
+        "info": 5,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1385,26 +1864,86 @@
         "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 0,
+        "info": 1,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
-        "venue": "ωδειο αθηνων",
-        "total": 4,
-        "pass": 4,
+        "venue": "χωρα",
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
-        "info": 4,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "χωρος θεατρο",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "χωρος κ4",
+        "total": 2,
+        "pass": 0,
+        "warn": 2,
+        "fail": 0,
+        "info": 2,
+        "passRate": 0,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "χωρος τεχνης ασωματων",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "χωρος τεχνης ηχοδραση",
+        "total": 1,
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "info": 1,
+        "passRate": 100,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ωδειο &#171;φιλιππος νακας&#187;",
+        "total": 1,
+        "pass": 0,
+        "warn": 1,
+        "fail": 0,
+        "info": 1,
+        "passRate": 0,
+        "sameAsState": "missing"
+      },
+      {
+        "venue": "ωδειο αθηνων",
+        "total": 10,
+        "pass": 10,
+        "warn": 0,
+        "fail": 0,
+        "info": 10,
         "passRate": 100,
         "sameAsState": "missing"
       }
     ],
     "ratchet": {
       "venueSameAs": {
-        "coverage": 0.04132231404958678,
+        "coverage": 0.02857142857142857,
         "populated": 5,
-        "total": 121,
+        "total": 175,
         "threshold": 0.5,
         "currentSeverity": "info"
       }
@@ -1419,5 +1958,23 @@
       "coverage": "partial",
       "severity": "warn"
     }
+  },
+  "nearTerm": {
+    "windowDays": 7,
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "total": 317,
+    "bySource": {
+      "onassis": 2,
+      "megaron.gr": 6,
+      "cometogether": 10,
+      "snfcc": 22,
+      "athinorama.gr": 225,
+      "more.com": 25,
+      "ticketservices": 13,
+      "residentadvisor": 12,
+      "halfnote": 2
+    },
+    "droppedToZero": []
   }
 }

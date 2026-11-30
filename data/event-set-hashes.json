@@ -1,38 +1,38 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-06T00:46:22.193+03:00",
+  "generatedAt": "2026-11-30T20:38:19.558+02:00",
   "entries": {
     "this-weekend": {
-      "hash": "5696b7ce23231835",
-      "lastModified": "2026-10-05"
+      "hash": "983d130579852861",
+      "lastModified": "2026-11-30"
     },
     "en/this-weekend": {
-      "hash": "5696b7ce23231835",
-      "lastModified": "2026-10-05"
+      "hash": "983d130579852861",
+      "lastModified": "2026-11-30"
     },
     "today": {
-      "hash": "63c926fd7aea2f72",
-      "lastModified": "2026-10-06"
+      "hash": "ea644ec08788687e",
+      "lastModified": "2026-11-30"
     },
     "en/today": {
-      "hash": "63c926fd7aea2f72",
-      "lastModified": "2026-10-06"
+      "hash": "ea644ec08788687e",
+      "lastModified": "2026-11-30"
     },
     "this-month": {
-      "hash": "2640ab7cbd1f943f",
-      "lastModified": "2026-10-06"
+      "hash": "ea644ec08788687e",
+      "lastModified": "2026-11-30"
     },
     "en/this-month": {
-      "hash": "2640ab7cbd1f943f",
-      "lastModified": "2026-10-06"
+      "hash": "ea644ec08788687e",
+      "lastModified": "2026-11-30"
     },
     "open": {
-      "hash": "623a4af6a75a7892",
-      "lastModified": "2026-10-05"
+      "hash": "803532df642a59a9",
+      "lastModified": "2026-11-30"
     },
     "en/open": {
-      "hash": "623a4af6a75a7892",
-      "lastModified": "2026-10-05"
+      "hash": "803532df642a59a9",
+      "lastModified": "2026-11-30"
     }
   }
 }
