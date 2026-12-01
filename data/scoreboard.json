@@ -1,58 +1,54 @@
 {
-  "generated_at": "2026-11-30T20:03:42.791Z",
-  "total_events": 6510,
-  "upcoming_events": 1078,
-  "listed_events": 644,
+  "generated_at": "2026-12-01T07:18:44.745Z",
+  "total_events": 6525,
+  "upcoming_events": 1070,
+  "listed_events": 489,
   "per_source": {
-    "athinorama.gr": 2310,
+    "athinorama.gr": 2313,
     "benaki": 5,
     "clubber.gr": 197,
-    "cometogether": 388,
+    "cometogether": 389,
     "devoxx.gr": 1,
     "eventbrite": 4,
     "greeksin.ai": 1,
     "hackathongreece.ai": 1,
-    "halfnote": 106,
+    "halfnote": 107,
     "manual": 2,
     "meetup": 12,
     "megaron.gr": 249,
-    "more.com": 1275,
+    "more.com": 1280,
     "onassis": 41,
     "residentadvisor": 1146,
-    "snfcc": 346,
+    "snfcc": 351,
     "ticketservices": 426
   },
   "health_report": {
-    "report_date": "2026-11-30",
-    "report_file": "2026-11-30.txt",
+    "report_date": "2026-12-01",
+    "report_file": "2026-12-01.txt",
     "report_age_days": 0,
     "stale": false,
     "scraping": {},
     "database": {
-      "total": 20523,
-      "visible": 888,
-      "hidden": 19635,
-      "new_unverified_venues": 20
+      "total": 20538,
+      "visible": 880,
+      "hidden": 19658,
+      "new_unverified_venues": 1
     },
     "build": {
-      "duration_s": 27.5,
-      "pages": 2339,
-      "schema_valid": 888,
-      "schema_total": 888
+      "duration_s": 27.2,
+      "pages": 2338,
+      "schema_valid": 880,
+      "schema_total": 880
     },
     "enrichment": {
-      "enriched": 222,
-      "total": 888,
+      "enriched": 220,
+      "total": 880,
       "pct": 25
     },
     "alerts": [
       {
         "level": "CRITICAL",
         "message": "benaki returned 0 events"
-      },
-      {
-        "level": "WARNING",
-        "message": "20 new unverified venues - run venue review"
       }
     ]
   },

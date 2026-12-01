@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T22:03:18.230+02:00",
+  "generatedAt": "2026-12-01T09:18:20.322+02:00",
   "entries": {
     "this-weekend": {
       "hash": "983d130579852861",
@@ -11,28 +11,28 @@
       "lastModified": "2026-11-30"
     },
     "today": {
-      "hash": "ea644ec08788687e",
-      "lastModified": "2026-11-30"
+      "hash": "30f83887780deedd",
+      "lastModified": "2026-12-01"
     },
     "en/today": {
-      "hash": "ea644ec08788687e",
-      "lastModified": "2026-11-30"
+      "hash": "30f83887780deedd",
+      "lastModified": "2026-12-01"
     },
     "this-month": {
-      "hash": "ea644ec08788687e",
-      "lastModified": "2026-11-30"
+      "hash": "d4466e30423187c1",
+      "lastModified": "2026-12-01"
     },
     "en/this-month": {
-      "hash": "ea644ec08788687e",
-      "lastModified": "2026-11-30"
+      "hash": "d4466e30423187c1",
+      "lastModified": "2026-12-01"
     },
     "open": {
-      "hash": "803532df642a59a9",
-      "lastModified": "2026-11-30"
+      "hash": "4a9a4eb5dad1611f",
+      "lastModified": "2026-12-01"
     },
     "en/open": {
-      "hash": "803532df642a59a9",
-      "lastModified": "2026-11-30"
+      "hash": "4a9a4eb5dad1611f",
+      "lastModified": "2026-12-01"
     }
   }
 }

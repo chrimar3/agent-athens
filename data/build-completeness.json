@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdate": "2026-11-30T18:38:41.353Z"
+    "lastUpdate": "2026-12-01T07:18:41.600Z"
   },
   "layers": {
     "event_level": "measured",
@@ -13,17 +13,17 @@
     "byType": [
       {
         "type": "concert",
-        "total": 397,
-        "pass": 396,
+        "total": 394,
+        "pass": 393,
         "warn": 1,
         "fail": 0,
-        "info": 321,
+        "info": 323,
         "passRate": 100
       },
       {
         "type": "dj_set",
-        "total": 176,
-        "pass": 175,
+        "total": 174,
+        "pass": 173,
         "warn": 1,
         "fail": 0,
         "info": 103,
@@ -31,11 +31,11 @@
       },
       {
         "type": "exhibition",
-        "total": 8,
-        "pass": 8,
+        "total": 9,
+        "pass": 9,
         "warn": 0,
         "fail": 0,
-        "info": 6,
+        "info": 7,
         "passRate": 100
       },
       {
@@ -49,8 +49,8 @@
       },
       {
         "type": "theater",
-        "total": 385,
-        "pass": 378,
+        "total": 390,
+        "pass": 383,
         "warn": 7,
         "fail": 0,
         "info": 272,
@@ -58,20 +58,20 @@
       },
       {
         "type": "festival",
-        "total": 17,
-        "pass": 17,
+        "total": 18,
+        "pass": 18,
         "warn": 0,
         "fail": 0,
-        "info": 5,
+        "info": 6,
         "passRate": 100
       },
       {
         "type": "performance",
-        "total": 10,
-        "pass": 10,
+        "total": 12,
+        "pass": 12,
         "warn": 0,
         "fail": 0,
-        "info": 10,
+        "info": 12,
         "passRate": 100
       },
       {
@@ -85,11 +85,11 @@
       },
       {
         "type": "workshop",
-        "total": 31,
-        "pass": 31,
+        "total": 32,
+        "pass": 32,
         "warn": 0,
         "fail": 0,
-        "info": 26,
+        "info": 27,
         "passRate": 100
       },
       {
@@ -112,20 +112,20 @@
       },
       {
         "type": "other",
-        "total": 40,
-        "pass": 40,
+        "total": 41,
+        "pass": 41,
         "warn": 0,
         "fail": 0,
-        "info": 33,
+        "info": 34,
         "passRate": 100
       }
     ],
     "totals": {
-      "total": 1082,
-      "pass": 1073,
+      "total": 1088,
+      "pass": 1079,
       "warn": 9,
       "fail": 0,
-      "info": 792,
+      "info": 800,
       "passRate": 99
     },
     "orphanSlugs": [
@@ -140,11 +140,11 @@
     "info": 0
   },
   "venues": {
-    "total": 49,
-    "pass": 48,
-    "warn": 1,
+    "total": 42,
+    "pass": 42,
+    "warn": 0,
     "fail": 0,
-    "info": 46
+    "info": 39
   },
   "datafeed": {
     "total": 1,
@@ -174,18 +174,18 @@
   },
   "place": {
     "venue_template": {
-      "total": 49,
-      "pass": 48,
-      "warn": 1,
+      "total": 42,
+      "pass": 42,
+      "warn": 0,
       "fail": 0,
-      "info": 46
+      "info": 39
     },
     "event_template": {
-      "total": 1082,
-      "pass": 1073,
+      "total": 1088,
+      "pass": 1079,
       "warn": 9,
       "fail": 0,
-      "info": 792
+      "info": 800
     },
     "byVenue": [
       {
@@ -250,8 +250,8 @@
       },
       {
         "venue": "astron",
-        "total": 16,
-        "pass": 16,
+        "total": 15,
+        "pass": 15,
         "warn": 0,
         "fail": 0,
         "info": 9,
@@ -370,11 +370,11 @@
       },
       {
         "venue": "coronet theater",
-        "total": 4,
-        "pass": 4,
+        "total": 5,
+        "pass": 5,
         "warn": 0,
         "fail": 0,
-        "info": 4,
+        "info": 5,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -500,11 +500,11 @@
       },
       {
         "venue": "gazarte",
-        "total": 16,
-        "pass": 16,
+        "total": 17,
+        "pass": 17,
         "warn": 0,
         "fail": 0,
-        "info": 14,
+        "info": 15,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -520,8 +520,8 @@
       },
       {
         "venue": "gustav athens",
-        "total": 10,
-        "pass": 10,
+        "total": 9,
+        "pass": 9,
         "warn": 0,
         "fail": 0,
         "info": 4,
@@ -544,7 +544,7 @@
         "pass": 42,
         "warn": 0,
         "fail": 0,
-        "info": 30,
+        "info": 31,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -790,8 +790,8 @@
       },
       {
         "venue": "temple",
-        "total": 33,
-        "pass": 33,
+        "total": 32,
+        "pass": 32,
         "warn": 0,
         "fail": 0,
         "info": 23,
@@ -904,7 +904,7 @@
         "pass": 12,
         "warn": 0,
         "fail": 0,
-        "info": 10,
+        "info": 7,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1050,11 +1050,11 @@
       },
       {
         "venue": "δημοτικο θεατρο πειραια",
-        "total": 10,
-        "pass": 10,
+        "total": 12,
+        "pass": 12,
         "warn": 0,
         "fail": 0,
-        "info": 10,
+        "info": 12,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1194,14 +1194,14 @@
         "pass": 5,
         "warn": 0,
         "fail": 0,
-        "info": 4,
+        "info": 3,
         "passRate": 100,
         "sameAsState": "missing"
       },
       {
         "venue": "θεατρο βραχων «μελινα μερκουρη»",
-        "total": 2,
-        "pass": 2,
+        "total": 1,
+        "pass": 1,
         "warn": 0,
         "fail": 0,
         "info": 0,
@@ -1314,7 +1314,7 @@
         "pass": 2,
         "warn": 0,
         "fail": 0,
-        "info": 2,
+        "info": 0,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1360,11 +1360,11 @@
       },
       {
         "venue": "θεατρο του νεου κοσμου",
-        "total": 5,
-        "pass": 5,
+        "total": 6,
+        "pass": 6,
         "warn": 0,
         "fail": 0,
-        "info": 5,
+        "info": 6,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1460,21 +1460,11 @@
       },
       {
         "venue": "ιλισια",
-        "total": 8,
-        "pass": 8,
+        "total": 9,
+        "pass": 9,
         "warn": 0,
         "fail": 0,
-        "info": 1,
-        "passRate": 100,
-        "sameAsState": "missing"
-      },
-      {
-        "venue": "ιωνικο κεντρο",
-        "total": 1,
-        "pass": 1,
-        "warn": 0,
-        "fail": 0,
-        "info": 0,
+        "info": 2,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1520,11 +1510,11 @@
       },
       {
         "venue": "κπισν",
-        "total": 74,
-        "pass": 74,
+        "total": 79,
+        "pass": 79,
         "warn": 0,
         "fail": 0,
-        "info": 44,
+        "info": 49,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1550,8 +1540,8 @@
       },
       {
         "venue": "μεγαρο μουσικης αθηνων",
-        "total": 165,
-        "pass": 165,
+        "total": 163,
+        "pass": 163,
         "warn": 0,
         "fail": 0,
         "info": 136,
@@ -1600,11 +1590,11 @@
       },
       {
         "venue": "μουσουρη",
-        "total": 1,
-        "pass": 1,
+        "total": 2,
+        "pass": 2,
         "warn": 0,
         "fail": 0,
-        "info": 1,
+        "info": 2,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1810,11 +1800,11 @@
       },
       {
         "venue": "σταυρος του νοτου",
-        "total": 16,
-        "pass": 16,
+        "total": 17,
+        "pass": 17,
         "warn": 0,
         "fail": 0,
-        "info": 14,
+        "info": 15,
         "passRate": 100,
         "sameAsState": "missing"
       },
@@ -1941,9 +1931,9 @@
     ],
     "ratchet": {
       "venueSameAs": {
-        "coverage": 0.02857142857142857,
+        "coverage": 0.028735632183908046,
         "populated": 5,
-        "total": 175,
+        "total": 174,
         "threshold": 0.5,
         "currentSeverity": "info"
       }
@@ -1961,18 +1951,18 @@
   },
   "nearTerm": {
     "windowDays": 7,
-    "from": "2026-11-30",
-    "to": "2026-12-06",
-    "total": 317,
+    "from": "2026-12-01",
+    "to": "2026-12-07",
+    "total": 170,
     "bySource": {
       "onassis": 2,
-      "megaron.gr": 6,
-      "cometogether": 10,
       "snfcc": 22,
-      "athinorama.gr": 225,
-      "more.com": 25,
+      "athinorama.gr": 80,
       "ticketservices": 13,
+      "more.com": 24,
       "residentadvisor": 12,
+      "megaron.gr": 6,
+      "cometogether": 9,
       "halfnote": 2
     },
     "droppedToZero": []
