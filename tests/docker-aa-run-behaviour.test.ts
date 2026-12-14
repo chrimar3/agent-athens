@@ -176,10 +176,8 @@ beforeEach(() => {
   chmodSync(join(secrets, 'gcp-kpi-reader.json'), 0o600);
 });
 
-function run(args: string[], extra: Record<string, string> = {}) {
-  const r = Bun.spawnSync(['bash', join(repo, 'docker/aa-run.sh'), ...args], {
-    cwd: repo,
-    env: {
+function wrapperEnv(extra: Record<string, string> = {}) {
+  return {
       PATH: `${stub}:${process.env.PATH ?? ''}`,
       HOME: home,
       TMPDIR: join(fx, 'tmp'),
@@ -193,8 +191,11 @@ function run(args: string[], extra: Record<string, string> = {}) {
       STUB_NOSNIFF: createHash('sha256').update('nosniff').digest('hex'),
       STUB_ENV_KEYS: [...TOKEN_KEYS, 'AA_IMAP_HOST', 'AA_IMAP_PORT'].join(' '),
       ...extra,
-    },
-  });
+  };
+}
+
+function run(args: string[], extra: Record<string, string> = {}) {
+  const r = Bun.spawnSync(['bash', join(repo, 'docker/aa-run.sh'), ...args], { cwd: repo, env: wrapperEnv(extra) });
   return { code: r.exitCode, out: r.stdout.toString() + r.stderr.toString() };
 }
 
@@ -1058,5 +1059,89 @@ describe.skipIf(process.platform === 'win32')('docker/aa-run.sh dist/ access and
     } finally {
       other.kill();
     }
+  });
+});
+
+// 2026-12-01: the Mac woke at 18:39 and launchd started every job it had
+// missed in the same second: three `enrichment` and two `verify-live`
+// wrappers. The "same job already running" check asks `docker ps`, and no
+// container exists for the first ten seconds or so, so all of them went ahead.
+// They share one container name and one snapshot file per job: one wrapper
+// removed the snapshot its sibling was about to verify, the sibling read an
+// empty one, reported "a ref moved during the run" and quarantined the
+// pipeline for thirteen days. One wrapper per job is now a host-side lock
+// taken before anything else (a symlink to the holder's PID, like dist.lock).
+describe('one wrapper per job at a time (job lock)', () => {
+  const jobLock = (job: string) => join(state, `state/job-${job}.lock`);
+  const liveWrapper = () => {
+    const dir = join(fx, 'other');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'aa-run.sh'), 'sleep 30\ntrue\n');
+    return Bun.spawn(['bash', join(dir, 'aa-run.sh')]);
+  };
+
+  test('two wrappers of one job started together: one runs, the other skips, nothing is quarantined', async () => {
+    // STUB_HANG keeps the container "running" for ten seconds, so the second
+    // wrapper certainly arrives while the first is still at work.
+    const start = () =>
+      Bun.spawn(['bash', join(repo, 'docker/aa-run.sh'), 'enrichment'], {
+        cwd: repo,
+        env: wrapperEnv({ STUB_HANG: '1' }),
+        stdout: 'pipe',
+        stderr: 'pipe',
+      });
+    const procs = [start(), start()];
+    const results = await Promise.all(
+      procs.map(async (p) => ({
+        code: await p.exited,
+        out: (await new Response(p.stdout).text()) + (await new Response(p.stderr).text()),
+      })),
+    );
+    expect(results.map((r) => r.code)).toEqual([0, 0]);
+    expect(runs().filter((x) => x.job === 'enrichment').length).toBe(1);
+    expect(results.filter((r) => r.out.includes('already running')).length).toBe(1);
+    expect(existsSync(join(state, 'QUARANTINE'))).toBe(false);
+    expect(existsSync(jobLock('enrichment'))).toBe(false); // released on exit
+  });
+
+  test('a job whose wrapper is still alive is skipped before any container or snapshot is touched', () => {
+    const other = liveWrapper();
+    try {
+      mkdirSync(join(state, 'state'), { recursive: true });
+      symlinkSync(String(other.pid), jobLock('enrichment'));
+      const r = run(['enrichment']);
+      expect(r.code).toBe(0);
+      expect(r.out).toContain(`enrichment is already running (aa-run.sh process ${other.pid})`);
+      expect(runs()).toEqual([]);
+      expect(existsSync(join(state, 'state/agent-athens-enrichment.pre'))).toBe(false);
+      // Someone else's lock is left alone.
+      expect(Bun.spawnSync(['readlink', jobLock('enrichment')]).stdout.toString().trim()).toBe(String(other.pid));
+    } finally {
+      other.kill();
+    }
+  });
+
+  test('the lock is per job: another job goes ahead', () => {
+    const other = liveWrapper();
+    try {
+      mkdirSync(join(state, 'state'), { recursive: true });
+      symlinkSync(String(other.pid), jobLock('verify-live'));
+      const r = run(['visibility']);
+      expect(r.code).toBe(0);
+      expect(runs().map((x) => x.job)).toEqual(['visibility']);
+    } finally {
+      other.kill();
+    }
+  });
+
+  test('a lock left by a wrapper that is gone is removed and the job runs', () => {
+    mkdirSync(join(state, 'state'), { recursive: true });
+    const dead = Bun.spawnSync(['bash', '-c', 'echo $$']).stdout.toString().trim(); // exited
+    symlinkSync(dead, jobLock('enrichment'));
+    const r = run(['enrichment']);
+    expect(r.code).toBe(0);
+    expect(r.out).toContain(`removing the stale enrichment lock of aa-run.sh process ${dead}`);
+    expect(runs().map((x) => x.job)).toEqual(['enrichment']);
+    expect(existsSync(jobLock('enrichment'))).toBe(false);
   });
 });
