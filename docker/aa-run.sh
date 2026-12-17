@@ -56,6 +56,7 @@
 # 12 publish held by the diff gate (AA_ACCEPT_DIFF=1 docker/aa-run.sh publish
 # after review); 13 the diff gate itself failed (nothing published);
 # 14 another run that builds or publishes dist/ was still running after 2 h;
+# 15 the job lock is not the symlink this script makes;
 # 124 a run hit its time limit.
 # 0 without running when the same job is already running.
 set -euo pipefail
@@ -206,10 +207,21 @@ release_dist_lock() {
     [ "$(readlink "$DIST_LOCK" 2>/dev/null || true)" = "$$" ] && rm -f "$DIST_LOCK"
     DIST_LOCK_HELD=no
 }
+# One aa-run.sh per job at a time (acquire_job_lock below): a symlink in the
+# host-only state folder whose target is the holder's PID, like the dist/ lock.
+JOB_LOCK="$STATE_DIR/state/job-$JOB.lock"
+JOB_LOCK_HELD=no
+# shellcheck disable=SC2317,SC2329  # invoked by cleanup (EXIT trap)
+release_job_lock() {
+    [ "$JOB_LOCK_HELD" = "yes" ] || return 0
+    [ "$(readlink "$JOB_LOCK" 2>/dev/null || true)" = "$$" ] && rm -f "$JOB_LOCK"
+    JOB_LOCK_HELD=no
+}
 # shellcheck disable=SC2317,SC2329  # invoked by the EXIT trap
 cleanup() {
     stop_watchdog
     release_dist_lock
+    release_job_lock
     stop_egress
     rmdir "$EMPTY_DIR" 2>/dev/null || true
 }
@@ -380,6 +392,42 @@ if [ -n "$(docker ps -q --filter "name=$running")" ]; then
     log "$JOB is already running in container $NAME — skipping."
     exit 0
 fi
+
+# The check above cannot see a wrapper that has not started its container yet.
+# After the Mac sleeps through several scheduled times, launchd starts every
+# missed job in the same second (2026-12-01: three enrichment and two
+# verify-live wrappers), and wrappers of one job share a container name and a
+# snapshot file ($STATE_DIR/state/$NAME.pre): one removed the snapshot its
+# sibling was about to verify, and the sibling's check quarantined the
+# pipeline. So each job is also held by a lock taken here, before the lock
+# files, the backup, the snapshot and the container; a second wrapper of the
+# same job skips, as it does when it sees the container.
+acquire_job_lock() {
+    local owner tries=0
+    mkdir -p "$STATE_DIR/state"
+    while :; do
+        if ln -sn "$$" "$JOB_LOCK" 2>/dev/null; then
+            JOB_LOCK_HELD=yes
+            return 0
+        fi
+        if [ -e "$JOB_LOCK" ] && [ ! -L "$JOB_LOCK" ]; then
+            fail "$JOB_LOCK is not the lock this script makes (a symlink)" "inspect it, remove it, then retry" 15
+        fi
+        owner="$(readlink "$JOB_LOCK" 2>/dev/null || true)"
+        case "$owner" in
+            ''|*[!0-9]*) ;;
+            *)  if ps -p "$owner" -o command= 2>/dev/null | grep -q 'aa-run\.sh'; then
+                    log "$JOB is already running (aa-run.sh process $owner) — skipping."
+                    exit 0
+                fi
+                log "removing the stale $JOB lock of aa-run.sh process $owner (no longer running)" ;;
+        esac
+        tries=$((tries + 1))
+        [ "$tries" -le 5 ] || fail "could not take $JOB_LOCK" "inspect it, remove it, then retry" 15
+        [ "$(readlink "$JOB_LOCK" 2>/dev/null || true)" = "$owner" ] && rm -f "$JOB_LOCK"
+    done
+}
+acquire_job_lock
 
 # Lock files at the repo root. Containers no longer see or leave them: each
 # run's /workspace root is its own tmpfs, so the pipeline's locks there only
